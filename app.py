@@ -29,6 +29,20 @@ def init_db():
                 click_count INTEGER DEFAULT 0
             )
         """)
+        conn.execute("""
+            INSERT OR IGNORE INTO articles (
+                title, summary, url, source, published_at, matched_keyword, saved_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+        """, (
+            "サンプル記事",
+            "Render で Flask アプリを公開するサンプルです。",
+            "https://example.com/sample",
+            "サンプルソース",
+            "2026-07-28",
+            "Flask",
+            "2026-07-28 00:00:00"
+        ))
+        conn.commit()
 
 
 init_db()
